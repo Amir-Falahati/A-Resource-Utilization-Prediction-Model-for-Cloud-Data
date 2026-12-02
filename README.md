@@ -1,4 +1,3 @@
-# A-Resource-Utilization-Prediction-Model-for-Cloud-Data
 # CPU Usage Prediction in Cloud Data Centers Using FLGAPSONN
 
 ## 1. Introduction
