@@ -1,187 +1,204 @@
 # A-Resource-Utilization-Prediction-Model-for-Cloud-Data
-# FLGAPSONN: CPU Usage Prediction
+# CPU Usage Prediction in Cloud Data Centers Using FLGAPSONN
 
-An experimental implementation of CPU usage prediction for cloud data centers using a Functional Link Neural Network (FLNN) and evolutionary optimization algorithms.
+## 1. Introduction
 
-This project is inspired by the research paper:
+Cloud computing has become an essential part of modern information technology, providing scalable computing resources and services to users and organizations. Cloud data centers contain large numbers of physical servers and virtual machines that handle different workloads and applications. These systems continuously consume computational resources such as CPU and memory.
 
-**A Resource Utilization Prediction Model for Cloud Data Centers Using Evolutionary Algorithms and Machine Learning Techniques**
+Efficient resource management is one of the major challenges in cloud computing. Insufficient resource allocation can lead to performance degradation, processing delays, and service interruptions. On the other hand, excessive resource allocation can result in inefficient hardware utilization and increased operational costs.
 
-The project explores and compares different optimization strategies for predicting CPU utilization using historical resource usage data.
+One way to address these challenges is to predict future resource utilization based on historical usage patterns. Accurate CPU usage prediction can help cloud administrators and resource management systems make better allocation decisions, improve workload scheduling, and maintain system performance.
 
-## Project Overview
+This project focuses on predicting CPU utilization in cloud data centers using neural networks and evolutionary optimization algorithms. The main approach is based on a Functional Link Neural Network (FLNN), combined with Genetic Algorithm (GA) and Particle Swarm Optimization (PSO) techniques.
 
-Accurate resource utilization prediction can help cloud data centers improve resource management, workload allocation, and system efficiency.
+## 2. Project Overview
 
-This project implements and compares four approaches:
+The primary objective of this project is to investigate and compare different optimization strategies for improving CPU utilization prediction.
 
-- **FLNN:** Functional Link Neural Network with Least Squares optimization.
-- **FLGANN:** Functional Link Neural Network optimized using a Genetic Algorithm (GA).
-- **FLPSONN:** Functional Link Neural Network optimized using Particle Swarm Optimization (PSO).
-- **FLGAPSONN:** A hybrid approach that uses the final GA population to initialize PSO.
+Traditional neural networks often use hidden layers to learn nonlinear relationships between input and output variables. However, a Functional Link Neural Network follows a different approach. Instead of using multiple hidden layers, it expands the original input features through mathematical transformations, allowing the model to capture nonlinear relationships.
 
-The main objective is to investigate how evolutionary optimization techniques affect CPU usage prediction performance.
+Although feature expansion provides the model with additional learning capabilities, selecting appropriate network weights and bias values is still an important challenge.
 
-## Dataset
+To address this problem, evolutionary optimization algorithms are used to search for suitable model parameters. These algorithms explore different combinations of weights and attempt to minimize prediction errors.
 
-The project uses a Google Cluster Trace-based dataset containing resource utilization measurements.
+The project implements four different approaches and evaluates their prediction performance under the same experimental conditions.
 
-Dataset file:
+## 3. Implemented Models
 
-`instance_usage_grouped_300_seconds_month (1).csv`
+### 3.1. FLNN – Functional Link Neural Network
 
-The following variables are used:
+FLNN is the fundamental prediction model used in this project.
+
+The model receives historical resource utilization measurements as input and applies mathematical transformations to expand the input feature space.
+
+These transformations include:
+
+- Original input values
+- Sine transformation
+- Cosine transformation
+- Squared values
+
+The expanded features are then combined with trainable weights and a bias term to generate CPU utilization predictions.
+
+The Least Squares method is used to estimate the model parameters in this approach.
+
+### 3.2. FLGANN – Functional Link Neural Network with Genetic Algorithm
+
+In this approach, a Genetic Algorithm is used to optimize the weights and bias of the FLNN model.
+
+GA is an evolutionary optimization technique inspired by natural selection and biological evolution.
+
+It works with a population of candidate solutions called chromosomes. Each chromosome represents a possible set of network parameters.
+
+During the optimization process, the algorithm applies operations such as:
+
+- Selection
+- Crossover
+- Mutation
+
+These operations generate new candidate solutions over multiple generations. The fitness function evaluates each solution based on its prediction error.
+
+The objective is to find a set of parameters that minimizes the FLNN prediction error.
+
+### 3.3. FLPSONN – Functional Link Neural Network with Particle Swarm Optimization
+
+This approach uses Particle Swarm Optimization to find suitable FLNN parameters.
+
+PSO is a population-based optimization algorithm inspired by the collective behavior of groups of organisms, such as birds or fish.
+
+In PSO, each particle represents a candidate solution containing the network weights and bias.
+
+Particles move through the search space by updating their positions and velocities based on their own best-known solutions and the best solution found by the entire swarm.
+
+The algorithm continues updating the particles until the maximum number of iterations is reached or another stopping condition is satisfied.
+
+### 3.4. FLGAPSONN – Hybrid Genetic Algorithm and Particle Swarm Optimization
+
+FLGAPSONN is the hybrid approach investigated in this project.
+
+It combines the search capabilities of Genetic Algorithm and Particle Swarm Optimization.
+
+The optimization process consists of two main stages:
+
+1. **Genetic Algorithm:** GA explores the search space and generates a population of candidate FLNN parameters.
+2. **Particle Swarm Optimization:** The final population obtained from GA is used to initialize the PSO particles.
+
+PSO then continues the optimization process using the solutions generated by GA as its initial search positions.
+
+The purpose of this hybrid strategy is to combine the evolutionary search mechanism of GA with the population-based optimization capabilities of PSO.
+
+## 4. Dataset Description
+
+The experiments use a dataset derived from Google Cluster Trace, which contains information related to resource utilization in computing clusters.
+
+The dataset includes measurements of different computational resource characteristics.
+
+The main variables used in this project are:
 
 | Feature | Description |
 |---|---|
 | `avg_cpu` | Average CPU utilization |
 | `avg_mem` | Average memory utilization |
 | `avg_assigned_mem` | Average assigned memory |
-| `avg_cycles_per_instruction` | Average cycles per instruction (CPI) |
+| `avg_cycles_per_instruction` | Average CPU cycles per instruction |
 
-**Prediction target:** `avg_cpu`
+The prediction target is:
 
-The dataset is expected to be available locally alongside the notebook.
+`avg_cpu`
 
-## Methodology
+The remaining variables are used as input features to estimate CPU utilization.
 
-### 1. Data Preprocessing
+## 5. Data Preprocessing
 
-- Load and inspect the dataset.
-- Select the required features.
-- Convert columns to numeric values.
-- Handle missing and infinite values.
-- Prepare sequential samples using a sliding window.
+Before training the prediction models, the dataset goes through several preprocessing steps.
 
-### 2. Sliding Window
+### Data Inspection
 
-A window size of 5 is used to construct sequential input samples.
+The dataset is examined to understand its structure, feature types, missing values, and duplicate records.
 
-Each input sample contains the resource utilization information from the previous five time steps. The target is the CPU utilization at the current time step.
+### Feature Selection
 
-### 3. Data Splitting and Normalization
+The relevant resource utilization variables are selected as model inputs, while average CPU utilization is selected as the prediction target.
 
-The dataset is divided while preserving its row order:
+### Data Splitting
 
-- 70% Training
-- 15% Validation
-- 15% Testing
+The dataset is divided into three subsets:
 
-Min-Max normalization is applied to the input and target variables. Scalers are fitted using training data only.
+- Training set: 70%
+- Validation set: 15%
+- Testing set: 15%
 
-### 4. Feature Expansion (FLNN)
+The split preserves the original row order.
 
-The original input features are expanded using four transformations:
+### Feature Normalization
 
-- Original value
-- Sine
-- Cosine
-- Squared value
+Min-Max normalization is applied to the input and target variables.
 
-This allows the FLNN to represent nonlinear relationships without using hidden layers.
+The scalers are fitted using only the training data to prevent data leakage from the validation and testing sets.
 
-### 5. Optimization Algorithms
+### Feature Expansion
 
-**FLNN – Least Squares**
+The FLNN model uses mathematical transformations to expand the original input features.
 
-The model weights are calculated using the least squares method and used as a baseline.
+This process provides additional representations of the input variables and allows the network to model nonlinear relationships.
 
-**Genetic Algorithm (GA)**
+## 6. Model Training and Optimization
 
-GA searches for suitable model weights and bias by minimizing the training prediction error.
+After preprocessing and feature expansion, the models are trained using their corresponding optimization techniques.
 
-Main configuration:
-- Generations: 50
-- Population size: 20
-- Parents mating: 10
+For the evolutionary approaches, candidate solutions represent the weights and bias of the FLNN model.
 
-**Particle Swarm Optimization (PSO)**
+A fitness function evaluates the quality of each candidate solution based on its prediction error.
 
-PSO independently searches for optimal model parameters using a population of particles.
+The optimization algorithms attempt to identify parameter combinations that produce lower prediction errors.
 
-Main configuration:
-- Number of particles: 20
-- Iterations: 50
-- Cognitive coefficient (`c1`): 1.5
-- Social coefficient (`c2`): 1.5
-- Inertia weight (`w`): 0.7
+The validation set is used to examine model performance during development, while the test set is reserved for final evaluation.
 
-**Hybrid GA-PSO (FLGAPSONN)**
+## 7. Performance Evaluation
 
-The hybrid approach uses the final population obtained from GA as the initial particle positions for PSO. This connects the two optimization stages.
+To compare the prediction approaches, several regression evaluation metrics are used.
 
-## Evaluation Metrics
+**Mean Absolute Error (MAE)**
 
-All approaches are evaluated on the same test dataset using:
+MAE measures the average absolute difference between actual CPU utilization and predicted values. Lower values indicate more accurate predictions.
 
-- **MAE (Mean Absolute Error):** Measures the average absolute prediction error.
-- **RMSE (Root Mean Squared Error):** Penalizes larger prediction errors more heavily.
-- **R² Score:** Measures how well the predictions explain the variance in the target values.
+**Root Mean Squared Error (RMSE)**
 
-Lower MAE and RMSE values indicate better prediction performance. A higher R² score generally indicates a better fit.
+RMSE measures the square root of the average squared prediction errors. It gives greater importance to larger prediction errors.
 
-## Project Structure
+**R² Score**
 
-```text
-FLGAPSONN/
-│
-├── easy_paper.ipynb
-├── instance_usage_grouped_300_seconds_month (1).csv
-│
-└── results/
-    ├── model_comparison.csv
-    ├── best_model_prediction.png
-    ├── model_comparison_mae.png
-    ├── ga_fitness.png
-    └── pso_hybrid_cost.png
-```
+R² measures how well the model explains the variation in the actual CPU utilization values. Higher values generally indicate better predictive performance.
 
-The `results/` directory is created automatically when the notebook is executed.
+The evaluation results can be used to compare the effectiveness of the different optimization strategies.
 
-## Requirements
+## 8. Project Objectives
 
-- Python 3.11
-- NumPy
-- Pandas
-- Matplotlib
-- Scikit-learn
-- PyGAD
-- PySwarms
+The main objectives of this project are:
 
-## Installation
+- To implement a Functional Link Neural Network for CPU utilization prediction.
+- To investigate the use of Genetic Algorithm for optimizing neural network parameters.
+- To apply Particle Swarm Optimization to the FLNN model.
+- To investigate a hybrid GA-PSO optimization strategy.
+- To compare the prediction performance of the implemented approaches.
+- To evaluate the effectiveness of evolutionary optimization techniques in resource utilization prediction.
 
-Clone the repository:
+## 9. Technologies and Libraries
 
-```bash
-git clone https://github.com/YOUR_USERNAME/FLGAPSONN.git
-cd FLGAPSONN
-```
+The project is implemented in Python using the following libraries:
 
-Install the required libraries:
+- **Python:** Main programming language.
+- **NumPy:** Numerical computations and matrix operations.
+- **Pandas:** Dataset loading and preprocessing.
+- **Matplotlib:** Data visualization and result analysis.
+- **Scikit-learn:** Data normalization and evaluation metrics.
+- **PyGAD:** Genetic Algorithm implementation.
+- **PySwarms:** Particle Swarm Optimization implementation.
+- **Jupyter Notebook:** Interactive development and experimentation.
 
-```bash
-pip install numpy pandas matplotlib scikit-learn pygad pyswarms
-```
+## 10. Research Reference
 
-## How to Run
-
-1. Make sure the dataset CSV file is available in the project directory.
-2. Open `easy_paper.ipynb` using Jupyter Notebook or JupyterLab.
-3. Execute the notebook cells sequentially.
-4. Review the model comparison table and generated plots in the `results/` directory.
-
-## Reproducibility
-
-Random seeds are set to 42 for NumPy, Python's random module, and the GA configuration to improve experiment reproducibility.
-
-## Limitations
-
-- This is an experimental implementation inspired by the referenced research paper.
-- The dataset configuration and experimental settings may differ from those used in the original paper.
-- The results depend on the selected dataset, preprocessing steps, and optimization parameters.
-- The implementation should not be considered an exact reproduction of the original research.
-
-## Reference
+This project is inspired by the following research paper:
 
 Malik, S., Tahir, M., Sardaraz, M., & Alourani, A. (2022).
 
@@ -191,6 +208,8 @@ Applied Sciences, 12(4), 2160.
 
 https://doi.org/10.3390/app12042160
 
----
+## 11. Disclaimer
 
-**Note:** This repository is intended for educational and experimental purposes, focusing on CPU resource utilization prediction and evolutionary optimization techniques.
+This repository contains an experimental implementation inspired by the referenced research paper. The implementation, dataset configuration, preprocessing procedures, and experimental parameters may differ from those used in the original research.
+
+The project is intended for educational and research purposes, with a focus on understanding neural networks, evolutionary optimization, and resource utilization prediction in cloud computing environments.
