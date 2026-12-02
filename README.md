@@ -212,3 +212,13 @@ https://doi.org/10.3390/app12042160
 This repository contains an experimental implementation inspired by the referenced research paper. The implementation, dataset configuration, preprocessing procedures, and experimental parameters may differ from those used in the original research.
 
 The project is intended for educational and research purposes, with a focus on understanding neural networks, evolutionary optimization, and resource utilization prediction in cloud computing environments.
+## Author
+
+**Amir Falahati**
+
+Created and developed by Amir Falahati as an educational and research project focused on machine learning, neural networks, and evolutionary optimization techniques.
+
+- GitHub: [@Amir-Falahati](https://github.com/Amir-Falahati)
+- Project: CPU Usage Prediction in Cloud Data Centers Using FLGAPSONN
+
+© 2026 Amir Falahati. All rights reserved.
